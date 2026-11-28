@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    container_name: olist-db
+    environment:
+      POSTGRES_USER: olist
+      POSTGRES_PASSWORD: olist   # senha local de estudo, o banco só escuta no seu computador
+      POSTGRES_DB: olist
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - ./data/raw:/data:ro
