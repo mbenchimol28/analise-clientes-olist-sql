@@ -69,8 +69,11 @@ Atenção ao identificador: `customer_id` muda a cada pedido. A pessoa é identi
 
 É preciso ter Docker e Python 3.11 ou superior.
 
+Defina `OLIST_DB_PASSWORD` com uma senha forte no mesmo terminal em que vai rodar o Compose e iniciar o Jupyter. No PowerShell 7, use `$env:OLIST_DB_PASSWORD = Read-Host -MaskInput 'Senha do PostgreSQL'`. Em Bash, use `read -rs OLIST_DB_PASSWORD && export OLIST_DB_PASSWORD`.
+
 ```bash
 python src/baixar_dados.py          # baixa cerca de 125 MB para data/raw/
+docker volume create olist_pg_data # só para a primeira instalação
 docker compose up -d                # cria e carrega o banco (1 a 2 minutos na primeira vez)
 docker exec -i olist-db psql -U olist -d olist < sql/04_rfm.sql   # executa uma consulta
 
@@ -80,7 +83,9 @@ pip install -r requirements.txt
 jupyter notebook notebooks/analise.ipynb
 ```
 
-O banco escuta apenas em `localhost:5433`. Usuário, senha e nome do banco são `olist`.
+O banco escuta apenas em `localhost:5433`. O usuário e o nome do banco são `olist`. `docker compose stop` preserva os dados. Os CSVs de inicialização são carregados somente quando o volume está vazio.
+
+Se já existir um contêiner `olist-db`, faça um backup antes de migrar. Identifique o volume montado em `/var/lib/postgresql/data` e restaure o backup no volume novo ou configure `OLIST_DATA_VOLUME` com o nome exato do volume existente antes de recriar o contêiner. Em um banco já inicializado, altere a senha do usuário no PostgreSQL e atualize `OLIST_DB_PASSWORD` com o mesmo valor. A variável de ambiente define a senha apenas na inicialização de um volume vazio.
 
 ## Próximos passos
 
