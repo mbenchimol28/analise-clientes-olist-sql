@@ -4,6 +4,8 @@ Análise de 99 mil pedidos reais de um marketplace brasileiro. A pergunta: quais
 
 O projeto usa PostgreSQL no Docker, nove consultas SQL comentadas e um notebook em Python com os gráficos.
 
+[Painel para celular, com análise e previsão](https://mbenchimol28.github.io/analise-clientes-olist-sql/)
+
 ![Nota média por prazo de entrega](reports/figuras/4-entrega-vs-nota.png)
 
 ## Contexto
@@ -23,11 +25,11 @@ Trabalhei com carteira de clientes em vendas B2B, acompanhando quem parava de co
 2. Atrasos derrubam a nota. Pedidos entregues no prazo ou antes têm nota média de 4,31. Com 4 a 10 dias de atraso, a nota cai para 1,97, e 71% das avaliações são de 1 ou 2 estrelas. Acima de 10 dias de atraso, esse índice sobe para 79%.
 3. A primeira entrega atrasada também reduz a volta do cliente. Quem teve a primeira compra atrasada voltou a comprar em 3,2% dos casos, contra 4,1% de quem recebeu no prazo, uma queda de 22% na recompra.
 4. O atraso se concentra no Norte e no Nordeste. Em Alagoas, 23,9% dos pedidos chegam atrasados, e a entrega leva 24,5 dias em média. Em São Paulo, são 5,9% e 8,7 dias. Esses estados também têm o maior ticket médio (R$ 237 em AL e R$ 267 na PB, contra R$ 142 em SP).
-5. Há R$ 4,2 milhões em clientes de alto valor que sumiram. O segmento RFM "Alto valor sumido" reúne 14,7% dos clientes e 27,5% do faturamento, com última compra há 443 dias em média.
+5. Há R$ 4,2 milhões em clientes de alto valor que sumiram. O segmento RFM "Alto valor sumido" reúne 14,8% dos clientes e 27,5% do faturamento, com última compra há 443 dias em média.
 
 ## Recomendações
 
-- Prometer prazos mais realistas fora do Sudeste custa pouco e protege a nota. O dano começa já no primeiro dia de atraso (nota 3,29).
+- Prometer prazos mais realistas fora do Sudeste custa pouco e protege a nota. A nota já cai com poucos dias de atraso: entre 1 e 3 dias de atraso, a média é 3,29.
 - Avisar o cliente antes do atraso é a ação de retenção mais barata. O contato proativo funciona melhor quando o pedido estoura o prazo, sobretudo na primeira compra.
 - Uma campanha de reativação para "Alto valor sumido" e "Precisam de atenção" faz sentido, porque esses dois segmentos somam 45% do faturamento histórico.
 - Vendedores de móveis de escritório merecem revisão: 22,7% das avaliações da categoria são de 1 ou 2 estrelas, a pior taxa entre as categorias com 500 ou mais pedidos.
